@@ -102,3 +102,25 @@ class ExcalidrawBuilder:
 
         return element["id"]
 
+    def add_arrow(self,x1,y1,x2,y2): 
+        dx = x2 - x1
+        dy = y2 - y1
+        element = self.create_element(
+            "arrow",x1,y1,abs(dx),abs(dy)
+        )
+
+        element.update({
+            "points": [
+                [0,0],
+                [dx,dy]
+            ], 
+            "startBinding": None,
+            "endBinding": None, 
+            "startArrowhead": None,
+            "endArrowhead": "arrow",
+            "lastCommittedPoint":None,
+            "elbowed":False
+        })
+
+        self.elements.append(element)
+        return element["id"]
